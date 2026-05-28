@@ -122,6 +122,8 @@ mod attr_impl {
             const InReg    = 1 << 6;
             const NoUndef  = 1 << 7;
             const Writable = 1 << 8;
+            /// It is UB for the allocation that this pointer points to to be freed
+            /// while the function is executing. Only valid if pointee_size > 0.
             const NoFree   = 1 << 9;
         }
     }

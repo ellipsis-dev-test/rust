@@ -44,6 +44,8 @@ const OPTIMIZATION_ATTRIBUTES: [(ArgAttribute, llvm::AttributeKind); 6] = [
     (ArgAttribute::ReadOnly, llvm::AttributeKind::ReadOnly),
     (ArgAttribute::NoUndef, llvm::AttributeKind::NoUndef),
     (ArgAttribute::Writable, llvm::AttributeKind::Writable),
+    // We can map our internal NoFree attribute (which forbids freeing the underlying allocation)
+    // to LLVM's weaker attribute (which forbids freeing it through this specific pointer).
     (ArgAttribute::NoFree, llvm::AttributeKind::NoFree),
 ];
 
